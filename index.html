@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-black">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hemrose Elano | Virtual Specialist & Senior Closer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#d4af37', /* Premium Gold */
+                        secondary: '#ffffff', /* White */
+                        dark: '#0a0a0a', /* Very Dark Gray/Black for backgrounds */
+                        light: '#1a1a1a', /* Slightly lighter black for cards/sections */
+                        accent: '#f3e5ab' /* Lighter gold for hover states */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'], /* More premium serif */
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Subtle gold gradient text */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #d4af37, #f3e5ab, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-pattern {
+            background-color: #0a0a0a;
+            background-image: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+        }
+        
+        .section-padding {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px; /* Adjust based on border */
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #0a0a0a;
+            border: 2px solid #d4af37; /* Gold border */
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+            z-index: 10;
+        }
+
+        /* Gold glow effect for buttons */
+        .btn-gold-glow {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+        .btn-gold-glow:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Glassmorphism for cards */
+        .glass-card {
+            background: rgba(26, 26, 26, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-black">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-black/80 backdrop-blur-md shadow-sm border-b border-white/5 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-3xl font-bold text-primary font-serif tracking-widest uppercase">HE</a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-10">
+                    <a href="#home" class="text-gray-300 hover:text-primary transition-colors duration-200 text-sm tracking-wider uppercase font-medium">Home</a>
+                    <a href="#expertise" class="text-gray-300 hover:text-primary transition-colors duration-200 text-sm tracking-wider uppercase font-medium">Expertise</a>
+                    <a href="#ai-tool" class="text-primary hover:text-accent transition-colors duration-200 text-sm tracking-wider uppercase font-bold flex items-center gap-1"><i class="fas fa-magic text-xs"></i> AI Tool</a>
+                    <a href="#experience" class="text-gray-300 hover:text-primary transition-colors duration-200 text-sm tracking-wider uppercase font-medium">Experience</a>
+                    <a href="#contact" class="text-gray-300 hover:text-primary transition-colors duration-200 text-sm tracking-wider uppercase font-medium">Contact</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-primary hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark border-b border-primary/20 absolute w-full left-0">
+            <div class="px-4 pt-4 pb-6 space-y-4 sm:px-6">
+                <a href="#home" class="block text-base font-medium text-gray-300 hover:text-primary uppercase tracking-wider">Home</a>
+                <a href="#expertise" class="block text-base font-medium text-gray-300 hover:text-primary uppercase tracking-wider">Expertise</a>
+                <a href="#ai-tool" class="block text-base font-bold text-primary hover:text-accent uppercase tracking-wider flex items-center gap-2"><i class="fas fa-magic text-sm"></i> AI Tool</a>
+                <a href="#experience" class="block text-base font-medium text-gray-300 hover:text-primary uppercase tracking-wider">Experience</a>
+                <a href="#contact" class="block text-base font-medium text-gray-300 hover:text-primary uppercase tracking-wider">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-pattern min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-1/4 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -ml-20"></div>
+        <div class="absolute bottom-0 right-0 w-1/2 h-1/2 bg-primary/5 rounded-full blur-3xl -mr-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col-reverse lg:flex-row items-center justify-between relative z-10">
+            
+            <!-- Text Content -->
+            <div class="lg:w-1/2 lg:pr-12 text-center lg:text-left mt-12 lg:mt-0">
+                <p class="text-primary font-medium tracking-[0.2em] uppercase mb-4 text-sm flex items-center justify-center lg:justify-start">
+                    <span class="w-8 h-[1px] bg-primary mr-4 hidden sm:block"></span> 
+                    Premium Business Solutions
+                </p>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 leading-tight font-serif">
+                    Hemrose <br/> <span class="text-gradient-gold">Elano</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-light text-gray-400 mb-8 font-sans">
+                    Virtual Specialist & <strong class="font-normal text-white border-b border-primary pb-1">Senior Closer</strong>
+                </h2>
+                <p class="text-lg text-gray-400 mb-10 max-w-lg mx-auto lg:mx-0 font-light leading-relaxed">
+                    Driving high-ticket results through expert negotiation, strategic digital marketing, and elite customer relations. I bridge the gap between premium businesses and their ideal clientele.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#contact" class="inline-flex justify-center items-center px-10 py-4 text-sm font-semibold tracking-wider uppercase text-black bg-primary hover:bg-accent transition-colors duration-300 btn-gold-glow">
+                        Book a Consultation
+                    </a>
+                    <a href="#expertise" class="inline-flex justify-center items-center px-10 py-4 border border-primary/50 text-sm font-semibold tracking-wider uppercase text-primary hover:bg-primary/10 transition-colors duration-300">
+                        Explore Expertise
+                    </a>
+                </div>
+            </div>
+
+            <!-- Image/Photo Area -->
+            <div class="lg:w-1/2 relative flex justify-center lg:justify-end mt-10 lg:mt-0">
+                <div class="relative w-80 h-80 md:w-[28rem] md:h-[32rem]">
+                    <!-- Golden frame elements -->
+                    <div class="absolute inset-0 border border-primary/30 transform translate-x-6 translate-y-6"></div>
+                    <div class="absolute -inset-4 bg-gradient-to-tr from-primary/10 to-transparent blur-xl z-0"></div>
+                    
+                    <!-- Profile Picture -->
+                    <div class="relative w-full h-full z-20 overflow-hidden shadow-2xl border-l border-t border-white/10 bg-light">
+                        <!-- Corrected source to the exact uploaded image filename -->
+                        <img src="hemmmm.jpg" alt="Hemmy" class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    
+                    <!-- Decorative accent dot -->
+                    <div class="absolute -bottom-2 -right-2 w-4 h-4 bg-primary z-30 shadow-[0_0_10px_rgba(212,175,55,0.8)]"></div>
+
+                    <!-- Headset Overlay Badge -->
+                    <div class="absolute bottom-8 -left-8 md:-left-12 bg-black border border-primary text-primary px-5 py-4 rounded-xl z-40 shadow-[0_0_20px_rgba(212,175,55,0.3)] flex items-center gap-4 backdrop-blur-md bg-opacity-90 transition-transform hover:scale-105 duration-300">
+                        <div class="bg-primary/10 p-3 rounded-full">
+                            <i class="fas fa-headset text-2xl md:text-3xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-primary/70 font-bold mb-1">Status</p>
+                            <p class="text-sm md:text-base font-serif text-white whitespace-nowrap">Ready to Close</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section id="expertise" class="section-padding bg-dark relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20">
+                <p class="text-sm font-medium text-primary uppercase tracking-[0.2em] mb-3">Core Competencies</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-white font-serif">Areas of Expertise</h2>
+                <div class="w-16 h-[2px] bg-primary mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Skill 1 -->
+                <div class="glass-card p-10 transition-all duration-300 group">
+                    <div class="w-12 h-12 mb-8 text-primary group-hover:text-accent transition-colors duration-300">
+                        <i class="fas fa-handshake text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4 font-serif">High-Ticket Negotiation</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Expert in closing complex deals and securing mutually beneficial agreements in competitive B2B and premium B2C environments.</p>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="glass-card p-10 transition-all duration-300 group">
+                    <div class="w-12 h-12 mb-8 text-primary group-hover:text-accent transition-colors duration-300">
+                        <i class="fas fa-bullseye text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4 font-serif">Inbound & Outbound Sales</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Proven track record spanning over 3 years in driving significant revenue through strategic telesales and relationship building.</p>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="glass-card p-10 transition-all duration-300 group">
+                    <div class="w-12 h-12 mb-8 text-primary group-hover:text-accent transition-colors duration-300">
+                        <i class="fas fa-bullhorn text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4 font-serif">Digital Marketing</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Implementing creative, data-driven marketing campaigns designed to elevate brand authority and generate qualified leads.</p>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="glass-card p-10 transition-all duration-300 group">
+                    <div class="w-12 h-12 mb-8 text-primary group-hover:text-accent transition-colors duration-300">
+                        <i class="fas fa-users-cog text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4 font-serif">Operational Management</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Strong organizational abilities refined through business management assistance, ensuring seamless operational workflows.</p>
+                </div>
+
+                <!-- Skill 5 -->
+                <div class="glass-card p-10 transition-all duration-300 group">
+                    <div class="w-12 h-12 mb-8 text-primary group-hover:text-accent transition-colors duration-300">
+                        <i class="fas fa-gem text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4 font-serif">Premium Client Relations</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Experience in high-end hospitality (Guest Relations), delivering white-glove service and ensuring exceptional client satisfaction.</p>
+                </div>
+
+                <!-- Skill 6 -->
+                <div class="glass-card p-10 transition-all duration-300 group">
+                    <div class="w-12 h-12 mb-8 text-primary group-hover:text-accent transition-colors duration-300">
+                        <i class="fas fa-lightbulb text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4 font-serif">Creative Problem Solving</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Applying innovative thinking to overcome objections, develop unique sales angles, and tailor solutions to specific client needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Sales Tool Section -->
+    <section id="ai-tool" class="section-padding bg-black relative border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <p class="text-sm font-medium text-primary uppercase tracking-[0.2em] mb-3">Powered by Gemini AI</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-white font-serif">Elite Script Generator</h2>
+                <div class="w-16 h-[2px] bg-primary mx-auto mt-6 mb-8"></div>
+                <p class="text-gray-400 font-light">Experience a taste of my strategic approach. Enter your offering below, and my AI assistant will craft a high-converting, premium outreach script tailored to your exact target audience.</p>
+            </div>
+
+            <div class="glass-card p-6 md:p-10 rounded-xl relative overflow-hidden border-primary/20 shadow-[0_0_30px_rgba(212,175,55,0.05)]">
+                <div id="ai-error" class="hidden bg-red-900/50 border border-red-500 text-red-200 p-4 rounded-lg mb-6 text-sm"></div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label for="product-input" class="block text-sm font-medium text-gray-300 mb-2 font-serif">What premium product/service are you selling?</label>
+                        <input type="text" id="product-input" placeholder="e.g., $10k B2B Leadership Coaching Program" class="w-full bg-dark/80 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors placeholder:text-gray-600">
+                    </div>
+                    <div>
+                        <label for="audience-input" class="block text-sm font-medium text-gray-300 mb-2 font-serif">Who is your exact target audience?</label>
+                        <input type="text" id="audience-input" placeholder="e.g., Tech Startup CEOs looking to scale" class="w-full bg-dark/80 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors placeholder:text-gray-600">
+                    </div>
+                    <button id="generate-btn" class="w-full py-4 bg-primary hover:bg-accent text-black font-semibold tracking-wider uppercase rounded-lg transition-colors duration-300 btn-gold-glow flex justify-center items-center gap-2 mt-4">
+                        <span>✨ Generate Premium Script</span>
+                        <i class="fas fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Results Area -->
+                <div id="result-area" class="hidden mt-8 pt-8 border-t border-white/10">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-primary font-serif font-bold text-xl flex items-center gap-2">
+                            <i class="fas fa-scroll text-sm"></i> Your Custom Script
+                        </h3>
+                        <button id="copy-btn" class="text-gray-400 hover:text-white transition-colors text-sm flex items-center gap-2 border border-white/10 px-4 py-2 rounded-lg hover:border-white/30 bg-black/50">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div id="script-output" class="bg-black/60 border border-white/5 rounded-lg p-6 text-gray-300 font-light leading-relaxed whitespace-pre-wrap shadow-inner min-h-[150px]">
+                    </div>
+                </div>
+
+                <!-- Loading Overlay -->
+                <div id="loading-overlay" class="hidden absolute inset-0 bg-black/80 backdrop-blur-sm flex-col justify-center items-center z-10 rounded-xl">
+                    <div class="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin mb-4"></div>
+                    <p class="text-primary font-serif tracking-widest text-sm uppercase">Strategizing Script...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-padding bg-light border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                
+                <!-- Work Experience Column -->
+                <div>
+                    <div class="flex items-center mb-12">
+                        <div class="w-10 h-[1px] bg-primary mr-4"></div>
+                        <h2 class="text-3xl font-bold text-white font-serif">Professional Journey</h2>
+                    </div>
+                    
+                    <div class="relative border-l border-primary/30 pl-8 ml-2 space-y-12">
+                        
+                        <!-- Job 1 -->
+                        <div class="relative timeline-item">
+                            <span class="text-xs font-bold text-primary tracking-[0.1em] uppercase block mb-1">June 2021 - Present</span>
+                            <h3 class="text-xl font-bold text-white mt-1 font-serif">Telesales Representative</h3>
+                            <p class="text-gray-400 font-light mt-1">Greylock Resources <span class="text-gray-500 text-sm">| Remote</span></p>
+                        </div>
+
+                        <!-- Job 2 -->
+                        <div class="relative timeline-item">
+                            <span class="text-xs font-bold text-primary tracking-[0.1em] uppercase block mb-1">April - May 2021</span>
+                            <h3 class="text-xl font-bold text-white mt-1 font-serif">Inbound Sales Representative</h3>
+                            <p class="text-gray-400 font-light mt-1">Avas Flowers <span class="text-gray-500 text-sm">| Remote</span></p>
+                        </div>
+
+                        <!-- Job 3 -->
+                        <div class="relative timeline-item">
+                            <span class="text-xs font-bold text-primary tracking-[0.1em] uppercase block mb-1">2019 - 2020</span>
+                            <h3 class="text-xl font-bold text-white mt-1 font-serif">Guest Relation Officer</h3>
+                            <p class="text-gray-400 font-light mt-1">Nay Palad Hideaway Resort <span class="text-gray-500 text-sm">| Siargao Island</span></p>
+                        </div>
+
+                        <!-- Job 4 -->
+                        <div class="relative timeline-item">
+                            <span class="text-xs font-bold text-primary tracking-[0.1em] uppercase block mb-1">2015 - 2017</span>
+                            <h3 class="text-xl font-bold text-white mt-1 font-serif">Customer Service Representative</h3>
+                            <p class="text-gray-400 font-light mt-1">Qualfon Philippines Inc. <span class="text-gray-500 text-sm">| Cebu City</span></p>
+                        </div>
+
+                        <!-- Job 5 -->
+                        <div class="relative timeline-item">
+                            <span class="text-xs font-bold text-primary tracking-[0.1em] uppercase block mb-1">2014 - 2015</span>
+                            <h3 class="text-xl font-bold text-white mt-1 font-serif">Business Manager’s Assistant</h3>
+                            <p class="text-gray-400 font-light mt-1">Tupperware Brands Inc. Philippines</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Education & Languages Column -->
+                <div>
+                    <div class="flex items-center mb-12">
+                        <div class="w-10 h-[1px] bg-primary mr-4"></div>
+                        <h2 class="text-3xl font-bold text-white font-serif">Education & Skills</h2>
+                    </div>
+                    
+                    <div class="relative border-l border-primary/30 pl-8 ml-2 space-y-12 mb-16">
+                        
+                        <!-- Edu 1 -->
+                        <div class="relative timeline-item">
+                            <span class="text-xs font-bold text-primary tracking-[0.1em] uppercase block mb-1">2020 - 2021</span>
+                            <h3 class="text-lg font-bold text-white mt-1 font-serif leading-tight">Bachelor of Science in Hotel and Restaurant Management</h3>
+                            <p class="text-gray-400 font-light mt-2">Surigao State College of Technology</p>
+                        </div>
+
+                        <!-- Edu 2 -->
+                        <div class="relative timeline-item">
+                            <span class="text-xs font-bold text-primary tracking-[0.1em] uppercase block mb-1">2010 - 2011</span>
+                            <h3 class="text-lg font-bold text-white mt-1 font-serif">High School Diploma</h3>
+                            <p class="text-gray-400 font-light mt-1">Surigao City National High School</p>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <h3 class="text-xl font-bold text-white font-serif mb-6 border-b border-white/10 pb-2">Linguistic Abilities</h3>
+                    <div class="space-y-6 pr-8">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-300">English</span>
+                                <span class="text-xs text-primary uppercase tracking-wider">Fluent / Professional</span>
+                            </div>
+                            <div class="w-full bg-dark h-[2px]">
+                                <div class="bg-primary h-[2px]" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-300">Tagalog</span>
+                                <span class="text-xs text-gray-500 uppercase tracking-wider">Basic</span>
+                            </div>
+                            <div class="w-full bg-dark h-[2px]">
+                                <div class="bg-primary/50 h-[2px]" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-300">Bisaya</span>
+                                <span class="text-xs text-gray-500 uppercase tracking-wider">Basic</span>
+                            </div>
+                            <div class="w-full bg-dark h-[2px]">
+                                <div class="bg-primary/50 h-[2px]" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-dark relative border-t border-white/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <p class="text-sm font-medium text-primary uppercase tracking-[0.2em] mb-3">Initiate Contact</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-white font-serif">Let's Discuss Business</h2>
+                <div class="w-16 h-[2px] bg-primary mx-auto mt-6 mb-8"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto font-light">Available for high-level closing, virtual management, and strategic partnerships. Reach out to schedule a discovery call.</p>
+            </div>
+
+            <div class="glass-card p-1 md:p-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center p-8">
+                    
+                    <!-- Email -->
+                    <div class="p-6 border border-white/5 hover:border-primary/30 transition-colors duration-300 bg-black/40">
+                        <div class="w-12 h-12 mx-auto bg-primary/10 rounded-full flex items-center justify-center text-primary mb-4">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </div>
+                        <h4 class="text-white font-serif mb-2">Email</h4>
+                        <a href="mailto:hemrosee@gmail.com" class="text-sm text-gray-400 hover:text-primary transition-colors">hemrosee@gmail.com</a>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="p-6 border border-white/5 hover:border-primary/30 transition-colors duration-300 bg-black/40">
+                        <div class="w-12 h-12 mx-auto bg-primary/10 rounded-full flex items-center justify-center text-primary mb-4">
+                            <i class="fas fa-phone text-xl"></i>
+                        </div>
+                        <h4 class="text-white font-serif mb-2">Phone</h4>
+                        <a href="tel:+639163029001" class="text-sm text-gray-400 hover:text-primary transition-colors">+63 916 302 9001</a>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="p-6 border border-white/5 hover:border-primary/30 transition-colors duration-300 bg-black/40">
+                        <div class="w-12 h-12 mx-auto bg-primary/10 rounded-full flex items-center justify-center text-primary mb-4">
+                            <i class="fas fa-map-marker-alt text-xl"></i>
+                        </div>
+                        <h4 class="text-white font-serif mb-2">Location</h4>
+                        <p class="text-sm text-gray-400">P1b Brgy San Juan<br>Surigao City, Philippines</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-white/10 text-center">
+        <p class="text-gray-500 text-xs tracking-wider uppercase">
+            &copy; <script>document.write(new Date().getFullYear())</script> Hemrose Elano. Premium Virtual Specialist.
+        </p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navbar styling on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-black/95');
+                navbar.classList.add('border-primary/20');
+                navbar.classList.remove('bg-black/80');
+                navbar.classList.remove('border-white/5');
+            } else {
+                navbar.classList.remove('bg-black/95');
+                navbar.classList.remove('border-primary/20');
+                navbar.classList.add('bg-black/80');
+                navbar.classList.add('border-white/5');
+            }
+        });
+
+        // Gemini AI Script Generator Integration
+        const apiKey = ""; // API Key injected by environment
+        const generateBtn = document.getElementById('generate-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const productInput = document.getElementById('product-input');
+        const audienceInput = document.getElementById('audience-input');
+        const resultArea = document.getElementById('result-area');
+        const scriptOutput = document.getElementById('script-output');
+        const loadingOverlay = document.getElementById('loading-overlay');
+        const errorArea = document.getElementById('ai-error');
+
+        // Exponential backoff fetch function
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            let retries = 0;
+            while (retries < maxRetries) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    retries++;
+                    if (retries >= maxRetries) throw error;
+                    // Exponential backoff: 1s, 2s, 4s, 8s, 16s
+                    await new Promise(resolve => setTimeout(resolve, Math.pow(2, retries - 1) * 1000));
+                }
+            }
+        }
+
+        generateBtn.addEventListener('click', async () => {
+            const product = productInput.value.trim();
+            const audience = audienceInput.value.trim();
+            
+            if (!product || !audience) {
+                showError("Please enter both your product/service and target audience.");
+                return;
+            }
+
+            // Hide errors and results, show loading animation
+            errorArea.classList.add('hidden');
+            resultArea.classList.add('hidden');
+            loadingOverlay.classList.remove('hidden');
+            loadingOverlay.classList.add('flex');
+
+            // Set up our System Instructions
+            const systemPrompt = "You are an elite, high-ticket closer and premium sales strategist representing Hemrose Elano. The user will provide a product/service and a target audience. Write a concise, high-converting cold outreach email script (max 3 short paragraphs). Use a highly professional, persuasive, and sophisticated tone. Absolutely avoid cheesy or overly aggressive sales tactics. Focus on delivering value, addressing pain points subtly, and concluding with a soft call to action to book a brief discovery call. Do not include subject lines, just the body of the script.";
+            
+            const userQuery = `Product/Service: ${product}\nTarget Audience: ${audience}`;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+
+                const data = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (generatedText) {
+                    scriptOutput.textContent = generatedText.trim();
+                    resultArea.classList.remove('hidden');
+                    
+                    // Auto-scroll to results
+                    setTimeout(() => {
+                        resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 100);
+                } else {
+                    throw new Error("No script was generated. Please try again.");
+                }
+            } catch (err) {
+                showError("An error occurred while generating the script. My AI assistant might be experiencing high volume. Please try again later.");
+            } finally {
+                loadingOverlay.classList.add('hidden');
+                loadingOverlay.classList.remove('flex');
+            }
+        });
+
+        function showError(message) {
+            errorArea.textContent = message;
+            errorArea.classList.remove('hidden');
+        }
+
+        // Robust Copy to Clipboard logic for iFrames
+        copyBtn.addEventListener('click', () => {
+            const textToCopy = scriptOutput.textContent;
+            
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    updateCopyButton();
+                });
+            } else {
+                const textArea = document.createElement("textarea");
+                textArea.value = textToCopy;
+                textArea.style.position = "absolute";
+                textArea.style.left = "-999999px";
+                document.body.prepend(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    updateCopyButton();
+                } catch (error) {
+                    console.error("Fallback copy failed", error);
+                } finally {
+                    textArea.remove();
+                }
+            }
+        });
+
+        function updateCopyButton() {
+            const originalHTML = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check text-green-400"></i> Copied!';
+            setTimeout(() => {
+                copyBtn.innerHTML = originalHTML;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
